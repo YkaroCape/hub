@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hub Costanox — Portal do Colaborador</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="ponteiro"></div>
+<div id="ponteiro-anel"></div>
+<canvas id="tela-fundo"></canvas>
+<div class="grade-fundo"></div>
+<div class="linha-varredura"></div>
+
+<nav>
+  <div class="nav-logo">
+    <img src="https://costanox.agilecdn.com.br/imgs/costanox-1752237232.png" alt="Costanox"
+      onerror="this.style.display='none';document.querySelector('.nav-logo-texto').style.display='block';">
+    <div class="nav-logo-texto">COSTA<em>NOX</em></div>
+  </div>
+  <div class="usuario-chip">
+    <div class="usuario-avatar">CX</div>
+    <div class="usuario-nome">Olá, Colaborador</div>
+  </div>
+</nav>
+
+<div class="conteudo-principal">
+
+  <div class="slogan">
+    <div class="subtitulo"><span></span>Portal do Colaborador<span></span></div>
+    <p>Tudo que você precisa em um só lugar. Acesse com <strong>agilidade, segurança e praticidade</strong>.</p>
+  </div>
+
+  <div class="painel-lateral esquerdo">
+
+    <div class="cartao-painel" id="cartao-suporte" style="animation-delay:.05s">
+      <div class="cabecalho-painel" onclick="alternarPainel('cartao-suporte')">
+        <div class="linha-titulo-painel">
+          <div class="titulo-painel">Suporte</div>
+        </div>
+        <div class="botao-recolher">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="corpo-painel">
+        <a class="item-suporte"
+          href="https://api.whatsapp.com/send?phone=5527997871545&text=Ol%C3%A1%2C%20estou%20com%20um%20problema%20na%20tela%20do%20Portal%20do%20Colaborador%20%E2%80%94%20Hub%20Costanox.%20Pode%20me%20ajudar%3F"
+          target="_blank" rel="noopener">
+          <div class="icone-suporte">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </div>
+          <div class="texto-suporte">
+            <strong>Reportar Erro</strong>
+            <small>Falar com suporte via WhatsApp</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="cartao-painel" style="animation-delay:.1s">
+      <div class="cartao-relogio">
+        <div class="horario-atual" id="horario">--:--:--</div>
+        <div class="data-atual" id="dataAtual">--/--/----</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="area-central">
+    <div class="ecossistema" id="ecossistema">
+      <div class="orbita orbita-a"></div>
+      <div class="orbita orbita-b"></div>
+
+      <div class="hub-central" id="hub-central">
+        <img src="https://costanox.agilecdn.com.br/imgs/costanox-1752237232.png" alt="Costanox"
+          onerror="this.style.display='none';">
+        <div class="hub-rotulo">Ecossistema</div>
+      </div>
+
+      <a class="no-acesso no-topo" href="http://costanoxbr.siactecnologia.com.br:8180/mge/" target="_blank" rel="noopener" data-tip="Acessar Sistema Sankhya ERP">
+        <div class="no-interno">
+          <div class="no-logo">
+           <img src="img/sankhya.jpeg" alt="Sankhya" onerror="this.parentElement.innerHTML='⚙️'">
+          </div>
+          <div class="no-rotulo">Sistema<br>Sankhya</div>
+        </div>
+      </a>
+
+      <a class="no-acesso no-esquerda" href="https://costanox.vindula.net/" target="_blank" rel="noopener" data-tip="Acessar Intranet Costanox">
+        <div class="no-interno">
+          <div class="no-logo">
+            <img src="https://costanox.vindula.net/favicon.ico" alt="Intranet" onerror="this.parentElement.innerHTML='🌐'">
+          </div>
+          <div class="no-rotulo">Intranet</div>
+        </div>
+      </a>
+
+      <a class="no-acesso no-direita" href="http://portalconsultivo.costanox.com.br/Portal-app/#/sign-in?redirectURL=%2Fapps%2Fcarousel" target="_blank" rel="noopener" data-tip="Portal Consultivo">
+        <div class="no-interno">
+          <div class="no-logo">
+            <img src="https://costanox.agilecdn.com.br/imgs/costanox-1752237232.png" alt="Portal Consultivo">
+          </div>
+          <div class="no-rotulo">Portal<br>Consultivo</div>
+        </div>
+      </a>
+
+      <div class="no-acesso no-baixo no-desativado" data-tip="Em breve disponível">
+        <div class="no-interno">
+          <div class="no-logo">🤖</div>
+          <div class="no-rotulo">Chat Bot</div>
+          <div class="no-etiqueta">Em Breve</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chip-status">
+      ESTADO: <span class="online">OPERACIONAL</span>&nbsp;— ÚLTIMO CHECK-IN: <span id="ultimoAcesso">AGORA</span>
+    </div>
+  </div>
+
+  <div class="painel-lateral direito">
+    <div class="cartao-painel recolhido" id="cartao-destaques" style="animation-delay:.05s">
+      <div class="cabecalho-painel" onclick="alternarPainel('cartao-destaques')">
+        <div class="linha-titulo-painel">
+          <div class="titulo-painel">Informação & Destaques</div>
+        </div>
+        <div class="botao-recolher">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="corpo-painel">
+        <div class="lista-destaques">
+
+          <div class="cartao-destaque origem-intranet">
+            <div class="origem-destaque">
+              <div class="origem-ponto"></div>
+              <div class="origem-nome">Intranet</div>
+              <div class="origem-etiqueta">RH</div>
+            </div>
+            <div class="corpo-destaque">
+              <div class="titulo-destaque">Comunicado Interno – Agendamento de Consultas Médicas</div>
+              <div class="texto-destaque">O setor de Recursos Humanos informa que está aberto o agendamento de consultas médicas para todos os colaboradores. Acesse a intranet para verificar as datas disponíveis e realizar sua solicitação.</div>
+              <a class="link-destaque" href="https://costanox.vindula.net/" target="_blank" rel="noopener">
+                Ver na Intranet
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cartao-destaque origem-instagram">
+            <div class="origem-destaque">
+              <div class="origem-ponto"></div>
+              <div class="origem-nome">Instagram</div>
+              <div class="origem-etiqueta">@costanoxdistribuidora</div>
+            </div>
+            <div class="corpo-destaque">
+              <div class="titulo-destaque">🛍️ Dia do Consumidor</div>
+              <div class="texto-destaque">A Costanox celebra o Dia do Consumidor com uma mensagem especial para todos os clientes e colaboradores que fazem parte dessa história. Confira o post completo no Instagram!</div>
+              <a class="link-destaque" href="https://www.instagram.com/p/DV57j83Dqu9/" target="_blank" rel="noopener">
+                Ver no Instagram
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cartao-destaque origem-linkedin">
+            <div class="origem-destaque">
+              <div class="origem-ponto"></div>
+              <div class="origem-nome">LinkedIn</div>
+              <div class="origem-etiqueta">Costanox</div>
+            </div>
+            <div class="corpo-destaque">
+              <div class="titulo-destaque">🌸 Palestra do Dia Internacional da Mulher</div>
+              <div class="texto-destaque">Ontem tivemos um momento muito especial aqui na Costanox! Realizamos uma palestra em celebração ao Dia Internacional da Mulher, reunindo nossas colaboradoras para um encontro cheio de inspiração e troca.</div>
+              <a class="link-destaque" href="https://www.linkedin.com/posts/costanox_ontem-tivemos-um-momento-muito-especial-aqui-activity-7437862294664933376-XbmQ" target="_blank" rel="noopener">
+                Ver no LinkedIn
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="barra-inferior">
+  <span><span class="ponto"></span>SISTEMAS ONLINE</span>
+  <span>NODOS ATIVOS: 3</span>
+  <span>HUB COSTANOX v1.0</span>
+  <span>FEITO POR YKARO</span>
+  <span class="coordenadas" id="coordenadas">X:0000 Y:0000</span>
+</div>
+
+<div class="dica-flutuante" id="dica-flutuante"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
